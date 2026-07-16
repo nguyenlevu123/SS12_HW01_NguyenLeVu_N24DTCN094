@@ -1,0 +1,225 @@
+SS12_HW01_Prompts_NguyenLeVu_N24DTCN094
+
+BÀI TẬP 01: Phân tích yêu cầu nghiệp vụ mở tài khoản ngân hàng trực tuyến (eKYC) bằng Prompt
+
+============================================================
+PROMPT 01 - THIẾT LẬP VAI TRÒ VÀ PHÂN TÍCH TỔNG QUAN
+============================================================
+
+Bạn hãy đóng vai trò là Senior Business Analyst có 10 năm kinh nghiệm trong lĩnh vực FinTech, ngân hàng số và eKYC.
+
+Bối cảnh:
+ABC Bank là một ngân hàng số đang muốn số hóa hoàn toàn quy trình mở tài khoản ngân hàng trực tuyến thông qua eKYC. Thay vì khách hàng phải đến quầy giao dịch, khách hàng có thể tải app, đăng ký thông tin cơ bản, chụp ảnh 2 mặt CCCD, quét khuôn mặt bằng Liveness Check, sau đó hệ thống tự động đối chiếu dữ liệu và cấp số tài khoản nếu hợp lệ.
+
+Mục tiêu cốt lõi của ngân hàng:
+Zero manual operation - giảm tối đa sự can thiệp của giao dịch viên trong quy trình mở tài khoản.
+
+Nhiệm vụ:
+Hãy phân tích bài toán nghiệp vụ trên và trả về các nội dung sau:
+1. Tóm tắt mục tiêu dự án.
+2. Xác định Actors tham gia hệ thống.
+3. Mô tả phạm vi hệ thống eKYC.
+4. Xác định các hệ thống hoặc dịch vụ bên ngoài có thể tham gia.
+5. Liệt kê các rủi ro nghiệp vụ cần lưu ý.
+
+Yêu cầu đầu ra:
+- Viết bằng tiếng Việt.
+- Trình bày rõ ràng theo heading.
+- Dùng bullet points để dễ đọc.
+- Không viết code.
+- Tập trung vào phân tích nghiệp vụ.
+
+
+============================================================
+PROMPT 02 - PHÂN TÍCH BUSINESS FLOW
+============================================================
+
+Dựa trên bối cảnh eKYC của ABC Bank ở prompt trước, hãy tiếp tục đóng vai Senior Business Analyst và phân tích Business Flow chi tiết cho quy trình mở tài khoản ngân hàng trực tuyến.
+
+Yêu cầu:
+Hãy mô tả luồng nghiệp vụ từng bước từ lúc khách hàng tải app đến khi hệ thống cấp số tài khoản tự động.
+
+Business Flow cần bao gồm tối thiểu các bước:
+1. Khách hàng tải app và bắt đầu đăng ký.
+2. Khách hàng nhập thông tin cơ bản.
+3. Hệ thống kiểm tra định dạng dữ liệu đầu vào.
+4. Khách hàng chụp ảnh mặt trước và mặt sau CCCD.
+5. Hệ thống OCR để trích xuất thông tin từ CCCD.
+6. Khách hàng thực hiện Liveness Check.
+7. Hệ thống đối chiếu khuôn mặt với ảnh trên CCCD.
+8. Hệ thống kiểm tra trùng lặp khách hàng.
+9. Hệ thống kiểm tra danh sách rủi ro hoặc blacklist nếu có.
+10. Hệ thống ra quyết định tự động.
+11. Nếu hợp lệ, hệ thống tạo CIF/tài khoản và cấp số tài khoản.
+12. Nếu không hợp lệ, hệ thống trả lý do từ chối hoặc đưa vào hàng đợi review tùy chính sách.
+
+Yêu cầu đầu ra:
+- Trình bày dạng bảng.
+- Có cột: Step, Actor, Action, System Processing, Expected Output, Exception.
+- Ưu tiên logic zero manual operation.
+- Nêu rõ các bước có thể tự động hóa hoàn toàn.
+
+
+============================================================
+PROMPT 03 - FUNCTIONAL REQUIREMENTS
+============================================================
+
+Bạn hãy đóng vai Senior Business Analyst và viết danh sách Functional Requirements cho hệ thống mở tài khoản ngân hàng trực tuyến eKYC của ABC Bank.
+
+Yêu cầu:
+Mỗi Functional Requirement cần có:
+- Requirement ID.
+- Tên yêu cầu.
+- Mô tả.
+- Actor.
+- Input.
+- Processing.
+- Output.
+- Exception/Edge Cases.
+- Priority.
+
+Các nhóm chức năng tối thiểu cần có:
+1. Đăng ký thông tin cơ bản.
+2. Upload/chụp ảnh CCCD 2 mặt.
+3. OCR thông tin CCCD.
+4. Kiểm tra dữ liệu CCCD.
+5. Liveness Check.
+6. Face Matching giữa selfie/liveness và ảnh CCCD.
+7. Kiểm tra trùng lặp khách hàng.
+8. Kiểm tra blacklist/risk list.
+9. Tự động phê duyệt hoặc từ chối.
+10. Tạo số tài khoản tự động.
+11. Thông báo kết quả cho khách hàng.
+12. Lưu lịch sử eKYC phục vụ audit.
+
+Yêu cầu đầu ra:
+- Viết bằng tiếng Việt.
+- Trình bày dạng Markdown Table.
+- Nội dung phải rõ để Developer và Tester có thể dùng làm căn cứ triển khai/test.
+
+
+============================================================
+PROMPT 04 - NON-FUNCTIONAL REQUIREMENTS
+============================================================
+
+Bạn hãy đóng vai Senior Business Analyst kiêm Solution Architect trong lĩnh vực ngân hàng số. Hãy viết Non-Functional Requirements cho hệ thống eKYC mở tài khoản trực tuyến của ABC Bank.
+
+Yêu cầu:
+Phân tích các nhóm NFR sau:
+1. Security - bảo mật thông tin cá nhân, ảnh CCCD, dữ liệu sinh trắc học.
+2. Performance - thời gian phản hồi của các bước OCR, Liveness, Face Matching, cấp tài khoản.
+3. Availability - độ sẵn sàng của hệ thống.
+4. Reliability - độ tin cậy và khả năng retry khi dịch vụ OCR/Liveness bị lỗi.
+5. Scalability - khả năng mở rộng khi nhiều khách hàng đăng ký cùng lúc.
+6. Compliance - tuân thủ quy định về KYC, bảo vệ dữ liệu cá nhân, lưu vết audit.
+7. Usability - trải nghiệm người dùng trên mobile app.
+8. Observability - logging, monitoring, audit trail.
+
+Mỗi NFR cần có:
+- NFR ID.
+- Nhóm NFR.
+- Mô tả yêu cầu.
+- Chỉ tiêu đo lường cụ thể nếu có.
+- Điều kiện áp dụng.
+- Priority.
+- Cách kiểm chứng.
+
+Yêu cầu đầu ra:
+- Markdown Table.
+- Không viết chung chung.
+- Có chỉ tiêu cụ thể như response time, uptime, tỷ lệ lỗi, thời gian lưu log/audit.
+
+
+============================================================
+PROMPT 05 - ASSUMPTIONS & BUSINESS RULES
+============================================================
+
+Dựa trên toàn bộ phân tích eKYC của ABC Bank, hãy viết danh sách Assumptions và Business Rules.
+
+Yêu cầu phần Assumptions:
+- Liệt kê các giả định nghiệp vụ/kỹ thuật khi triển khai eKYC.
+- Ví dụ: khách hàng có CCCD hợp lệ, thiết bị có camera, hệ thống có kết nối với OCR/Liveness Provider, hệ thống core banking hỗ trợ tạo tài khoản tự động.
+
+Yêu cầu phần Business Rules:
+Mỗi Business Rule cần có:
+- Rule ID.
+- Tên rule.
+- Nội dung quy tắc.
+- Điều kiện áp dụng.
+- Hành vi hệ thống.
+- Exception.
+- Priority.
+
+Business Rules tối thiểu cần bao gồm:
+1. Khách hàng phải đủ điều kiện độ tuổi theo chính sách ngân hàng.
+2. CCCD phải còn hiệu lực.
+3. Ảnh CCCD phải rõ và đủ 2 mặt.
+4. Liveness Check phải đạt ngưỡng tin cậy.
+5. Face Matching phải đạt ngưỡng similarity theo chính sách.
+6. Không được tạo tài khoản nếu khách hàng nằm trong blacklist.
+7. Không được tạo tài khoản trùng cho cùng một định danh.
+8. Nếu dữ liệu không khớp, hồ sơ bị từ chối hoặc đưa vào review tùy chính sách.
+9. Hệ thống phải lưu audit trail cho toàn bộ quá trình eKYC.
+10. Không cấp số tài khoản nếu một trong các bước kiểm tra bắt buộc thất bại.
+
+
+============================================================
+PROMPT 06 - USER STORIES
+============================================================
+
+Dựa trên phân tích hệ thống eKYC của ABC Bank, hãy sinh danh sách User Stories theo chuẩn:
+
+As a [role], I want to [goal], so that [benefit].
+
+Yêu cầu:
+- Viết ít nhất 12 User Stories.
+- Bao phủ các actor:
+  1. Khách hàng.
+  2. Hệ thống eKYC.
+  3. Bộ phận vận hành/risk team.
+  4. Admin hệ thống.
+- Mỗi User Story cần có:
+  - User Story ID.
+  - User Story.
+  - Acceptance Criteria.
+  - Priority.
+
+Yêu cầu đầu ra:
+- Markdown Table.
+- Viết bằng tiếng Việt nhưng giữ format As a... I want to... So that...
+
+
+============================================================
+PROMPT 07 - USE CASE LIST
+============================================================
+
+Dựa trên toàn bộ phân tích trước đó, hãy sinh danh sách Use Case cho hệ thống mở tài khoản ngân hàng trực tuyến eKYC của ABC Bank.
+
+Yêu cầu:
+Mỗi Use Case cần có:
+- Use Case ID.
+- Use Case Name.
+- Primary Actor.
+- Trigger.
+- Preconditions.
+- Main Flow.
+- Alternative Flow.
+- Exceptions.
+- Postconditions.
+- Priority.
+
+Các Use Case tối thiểu:
+1. Đăng ký thông tin cơ bản.
+2. Chụp/Upload CCCD.
+3. OCR và trích xuất dữ liệu CCCD.
+4. Thực hiện Liveness Check.
+5. Đối chiếu khuôn mặt.
+6. Kiểm tra trùng lặp/blacklist.
+7. Phê duyệt eKYC tự động.
+8. Tạo tài khoản tự động.
+9. Thông báo kết quả mở tài khoản.
+10. Lưu audit trail eKYC.
+
+Yêu cầu đầu ra:
+- Markdown Table.
+- Nội dung đủ rõ để đưa vào tài liệu SRS.
